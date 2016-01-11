@@ -64,7 +64,7 @@
                     "minProperties": 0,
                     "required": [],
                     "properties": [],
-                    "default": []
+                    "default": {}
                 }
             }
         },
