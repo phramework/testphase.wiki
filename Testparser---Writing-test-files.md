@@ -22,8 +22,11 @@ A test **MAY** contain any of these top-level members:
     "url": "article"
   },
   "response": {
+    "statusCode": 200
   }
 }
+```
+
 ## meta
 The top-level `meta` object MAY contain any of the following members:
 - `order`, integer
