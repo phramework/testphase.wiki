@@ -1,5 +1,5 @@
 # Contents
-- [Proposed directory structure](# Proposed-directory-structure)
+- [Proposed directory structure](#proposed-directory-structure)
 - [Test file format](#test-file-format)
   - [meta](#meta)
   - [request](#request)
