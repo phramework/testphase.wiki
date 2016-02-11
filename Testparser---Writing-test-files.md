@@ -1,6 +1,6 @@
 # Contents
-- [Proposed directory structure](# Proposed_directory_structure)
-- [Test file format](#test_file_format)
+- [Proposed directory structure](# Proposed-directory-structure)
+- [Test file format](#test-file-format)
   - [meta](#meta)
   - [request](#request)
   - [response](#response)
