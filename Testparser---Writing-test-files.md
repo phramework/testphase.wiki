@@ -7,22 +7,22 @@
 
 # Proposed directory structure
 The tests directory is proposed, based on [this](https://github.com/phramework/testphase/issues/18#issuecomment-182860257) example: 
-- /tests within which:
- - /base, for base API, where we test that the following endopoints work properly:
-  - GET /article
-   - GET /article/{id}
-    - GET /article/{id}/relationships/tag
-    - GET /article/{id}/relationships/author
-  - GET /tag
-   - GET /tag/{id}
-  - GET /user
-   - GET /user/{id}
+- The directory /tests contains:
+ - /base, for base API
  - /administrator, for admin API
 
-For each new feature, a new directory is created.
-- Example: for the implemented  system, a directory /subsystem- was created
-For each new function, a new sub-directory is created.
-- Example: for the  function for the , and sub-directory / / was created
+- In /base can use only GET method to the following endpoints:
+  - GET /article, /article/{id}, /article/{id}/relationships/tag, /article/{id}/relationships/author
+  - GET /tag, /tag/{id}, 
+  - GET /user, /user/{id}
+ - Example, we want to (test if there is)/(GET) an article with id=2. We would then test at the /article/{2} endpoint.
+ - In another example, we want to (GET) the author of the article with id=2. We would then test at the /article/{2}/relationships/author endpoint.
+
+- In /administrator, methods GET, POST, PATCH and DELETE can be applied to 
+  - /article: GET,POST
+  - /article/{id}: GET,PATCH,DELETE
+  - /tag: GET,POST
+  - /tag/{id}: GET,PATCH,DELETE
 
 # Test file format
 A JSON object **MUST** be at the root of every testparser test. This object defines a test's "top level".
