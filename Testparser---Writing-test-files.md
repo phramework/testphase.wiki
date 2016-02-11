@@ -6,11 +6,19 @@
   - [response](#response)
 
 # Proposed directory structure
-The tests directory is proposed as: 
-- /tests/ within which:
- - /
- - /
- - /
+The tests directory is proposed, based on [this](https://github.com/phramework/testphase/issues/18#issuecomment-182860257) example: 
+- /tests within which:
+ - /base, for base API, where we test that the following endopoints work properly:
+  - GET /article
+   - GET /article/{id}
+    - GET /article/{id}/relationships/tag
+    - GET /article/{id}/relationships/author
+  - GET /tag
+   - GET /tag/{id}
+  - GET /user
+   - GET /user/{id}
+ - /administrator, for admin API
+
 For each new feature, a new directory is created.
 - Example: for the implemented  system, a directory /subsystem- was created
 For each new function, a new sub-directory is created.
