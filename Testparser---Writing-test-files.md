@@ -32,17 +32,21 @@ The top-level `meta` object MAY contain any of the following members:
 - `order`, integer
 - `description`, string
 - `ignore`, boolean
+
 ## request
 The top-level `request` object **MUST** contain  following members:
 - `url`, string.
+
 The top-level `request` object MAY contain any of the following members:
 - `method`, string
 - `headers`, array
 - `body`, string|object|array of strings and objects
 - `iterators`, object
+
 ## response
 The top-level `response` object **MUST** contain the following members:
 - `statusCode`, integer|integer[]
+
 The top-level `response` object MAY contain any of the following members:
 - `headers`, object
 - `ruleObjects`, object[]
