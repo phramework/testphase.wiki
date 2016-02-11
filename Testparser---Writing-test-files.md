@@ -7,17 +7,14 @@
 
 # Proposed directory structure
 The tests directory is proposed as: 
-- /tests/tests-api within which:
- - /administrator
- - /base
- - /daemon
- - /patient
- - /provider
- - /subsystem-message
+- /tests/ within which:
+ - /
+ - /
+ - /
 For each new feature, a new directory is created.
-- Example: for the implemented messaging system, a directory /subsystem-message was created
+- Example: for the implemented  system, a directory /subsystem- was created
 For each new function, a new sub-directory is created.
-- Example: for the how-do-you-feel function for the patient, and sub-directory /patient/how_do_you_feel was created
+- Example: for the  function for the , and sub-directory / / was created
 
 # Test file format
 A JSON object **MUST** be at the root of every testparser test. This object defines a test's "top level".
