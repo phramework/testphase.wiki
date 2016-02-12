@@ -121,3 +121,101 @@ For example
   }
 }
 ```
+
+### ruleObjects
+Elements of `ruleObjects` are [JSON Schema](http://json-schema.org) using [phramework/validate](https://github.com/phramework/validate) library's implementation.
+
+`ruleObjects` are used as a rule to validate the response body. **NOTE** top-level member `meta`'s `JSONbody` member must be `true` in order to test JSON encoded response bodies.
+
+For example (1):
+```json
+{
+  "request": {
+    "url": "article/?page[limit]=1"
+  },
+  "response": {
+    "statusCode": 200,
+    "ruleObjects": [
+      {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "maxItems": 1,
+            "minItems": 0
+          }
+        }
+      }
+    ]
+  }
+}
+```
+
+The above JSON Schema ruleObject describes that in order to valid response body must be a JSON object, containing a member with name `data`, which is an JSON array and it must contain zero or one elements. 
+***NOTE** we are requesting a collection of resource*
+
+For example (2):
+```json
+{
+  "request": {
+    "url": "article/?page[limit]=1"
+  },
+  "response": {
+    "statusCode": 200,
+    "ruleObjects": [
+      {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "user"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "pattern": "/^[1-9][0-9]*$/"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "email"
+                  },
+                  "first_name": {
+                    "type": "string"
+                  },
+                  "last_name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "email"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      }
+    ]
+  }
+}
+```
+The above JSON Schema ruleObject describes that in order to valid response body must be a JSON object, containing a member with name `data` which is an JSON object. 
+`data` object must contain `type`, `id` and `attribute` members
+`attribute` object must contain `email` member of type email and may also contain `first_name`, `last_name` members of type string.
+
+Using JSON Schema we can fully describe and restrict the responses.
+
+Learn more about JSON Schema at [Understanding JSON Schema](https://spacetelescope.github.io/understanding-json-schema/index.html)
