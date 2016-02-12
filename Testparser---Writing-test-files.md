@@ -9,21 +9,21 @@
 The tests directory is proposed, based on [this](https://github.com/phramework/testphase/issues/18#issuecomment-182860257) example: 
 - The directory /tests contains:
  - /base, for base API
- - /administrator, for admin API
+ - /administrator, for administrator's API
 
 - In /base can use only GET method to the following endpoints:
  - GET /article, /article/{id}, /article/{id}/relationships/tag, /article/{id}/relationships/author
  - GET /tag, /tag/{id}, 
  - GET /user, /user/{id}
-  - Example, we want to (test if there is)/(GET) an article with id=2. We would then test at the /article/{2} endpoint.
-  - In another example, we want to (GET) the author of the article with id=2. We would then test at the /article/{2}/relationships/author endpoint.
+  - Example, we want to (test if there is)/(GET) an article with id `"2"`. We would then test at the /article/2 url.
+  - In another example, we want to (GET) the author of the article with id `"2"`. We would then test at the /article/2/relationships/author url.
 
 - In /administrator, methods GET, POST, PATCH and DELETE can be applied to 
  - /article: GET,POST
  - /article/{id}: GET,PATCH,DELETE
  - /tag: GET,POST
  - /tag/{id}: GET,PATCH,DELETE
-  - Example, we want to test the administrator's accessibility to add content to an article with id=2. We would then test the PATCH verb at the /administrator/article/{2} endpoint.
+  - Example, we want to test the administrator's accessibility to add content to an article with id `"2"`. We would then test the PATCH verb at the /administrator/article/2 url.
 
 # Test file format
 A JSON object **MUST** be at the root of every testparser test. This object defines a test's "top level".
