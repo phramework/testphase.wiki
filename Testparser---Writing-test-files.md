@@ -7,7 +7,7 @@
 - Variables
 
 # Proposed directory structure
-The tests directory is proposed, based on [this](https://github.com/phramework/testphase/issues/18#issuecomment-182860257) example: 
+The proposed tests directory files and requests are based on [this](https://github.com/phramework/testphase/issues/18#issuecomment-182860257) example: 
 - The directory /tests contains:
  - /base, for base API
  - /administrator, for administrator's API
