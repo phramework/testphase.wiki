@@ -57,6 +57,8 @@ The top-level `meta` object **MAY** contain any of the following members:
 - `incomplete` boolean|string default is `false`
 - `JSONbody`, boolean defaults is `true`
 
+## order
+accepted value are integers between `-99999999` and `99999999`
 ## request
 The top-level `request` object **MUST** contain following members:
 - `url`, string.
@@ -154,13 +156,13 @@ The top-level `response` object **MUST** contain the following members:
 
 The top-level `response` object **MAY** contain any of the following members:
 - `headers`, object
+- `timeout`, integer when not specified default value is null
 - `ruleObjects`, object[]
 - `export`, object
 
 ### statusCode
 `statusCode` can be an integer or an array with integer elements.
 `statusCode` is used to validate response's HTTP response code. See [*HTTP/1.1* Response Status Codes](https://tools.ietf.org/html/rfc7231#section-6)
-
 
 For example
 ```json
