@@ -130,7 +130,7 @@ For example:
 ```json
 {
   "request": {
-    "url": "article/{{articleId}}/relationships/{{relationshipKey}}"
+    "url": "article/{{articleId}}/relationships/{{relationshipKey}}",
     "iterators": {
       "articleId": [1, 2, 3],
       "relationshipKey": ["tag", "author"]
