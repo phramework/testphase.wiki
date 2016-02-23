@@ -4,6 +4,7 @@
  - [meta](#meta)
  - [request](#request)
  - [response](#response)
+- Variables
 
 # Proposed directory structure
 The tests directory is proposed, based on [this](https://github.com/phramework/testphase/issues/18#issuecomment-182860257) example: 
@@ -20,9 +21,9 @@ The tests directory is proposed, based on [this](https://github.com/phramework/t
 
 - In /administrator, methods GET, POST, PATCH and DELETE can be applied to 
  - /article: GET,POST
- - /article/{id}: GET,PATCH,DELETE
+ - /article/{id}: GET, PATCH, DELETE
  - /tag: GET,POST
- - /tag/{id}: GET,PATCH,DELETE
+ - /tag/{id}: GET, PATCH, DELETE
   - Example, we want to test the administrator's accessibility to add content to an article with id `"2"`. We would then test the PATCH verb at the /administrator/article/2 url.
 
 # Test file format
@@ -53,6 +54,7 @@ The top-level `meta` object **MAY** contain any of the following members:
 - `order`, integer defaults is `0`
 - `description`, string
 - `ignore`, boolean defaults is `false`
+- `incomplete` boolean|string default is `false`
 - `JSONbody`, boolean defaults is `true`
 
 ## request
@@ -64,6 +66,87 @@ The top-level `request` object **MAY** contain any of the following members:
 - `headers`, array
 - `body`, string|object|array of strings and objects
 - `iterators`, object
+
+### body
+`body` member is optional HTTP request body which is send along with the request. body elements can one of:
+- a string, which is send as raw request body
+- a object, which is interpreted a JSON decoded, it will be encoded as JSON string before it is send, don't forget to set appropriate `Content-Type` request header required by the specifications of your server so that it can identify the request content type.
+- an array of string and body elements 
+
+For example:
+
+```json
+{
+  "request": {
+    "url": "article",
+    "method": "POST",
+    "headers": [
+      "Content-Type: application/x-www-form-urlencoded"
+    ],
+    "body": [
+      "title=foo1",
+      "title=foo2",
+      "title=foo5"
+    ]
+  },
+  "response": {
+    "statusCode": 200,
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json",
+    }
+  }
+}
+```
+
+The above example with create three tests in total.
+
+```json
+{
+  "request": {
+    "url": "article/1",
+    "method": "PATCH",
+    "headers": [
+      "Content-Type: application/json; charset=utf-8"
+    ],
+    "body": {
+      "title": "foo"
+    }
+  },
+  "response": {
+    "statusCode": 200,
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json",
+    }
+  }
+}
+```
+ 
+### iterators
+members of `iterators` are arrays, their key can be used as variable inside the testparser test so that all possible combinations are used and executed, when `iterators` or `body` of type array with multiple elements is specified the Testparser class is returning multiple Testphase objects.
+
+For example:
+```json
+{
+  "request": {
+    "url": "article/{{articleId}}/relationships/{{relationshipKey}}"
+    "iterators": {
+      "articleId": [1, 2, 3],
+      "relationshipKey": ["tag", "author"]
+    }
+  },
+  "response": {
+    "statusCode": 200,
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json",
+    }
+  }
+}
+```
+
+The above example with will create six tests in total.
 
 ## response
 The top-level `response` object **MUST** contain the following members:
