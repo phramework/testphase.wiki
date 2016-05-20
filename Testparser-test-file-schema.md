@@ -31,7 +31,29 @@
         "JSONbody": {
           "type": "boolean",
           "default": true
+        },
+        "incomplete": {
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "raw": false
+            }
+          ],
+          "default": false
         }
+      },
+      "dependencies": {},
+      "default": {
+        "order": 0,
+        "description": null,
+        "JSONbody": true,
+        "incomplete": false,
+        "ignore": false
       }
     },
     "request": {
@@ -59,13 +81,16 @@
           "required": [],
           "properties": [],
           "additionalProperties": true,
+          "dependencies": {},
           "default": {}
         },
         "headers": {
           "type": "array",
           "minItems": 0,
           "items": {
-            "default": null
+            "type": "string",
+            "minLength": 0,
+            "raw": false
           },
           "uniqueItems": false,
           "default": []
@@ -76,7 +101,8 @@
               "type": "object",
               "minProperties": 0,
               "required": [],
-              "properties": []
+              "properties": [],
+              "dependencies": {}
             },
             {
               "type": "string",
@@ -87,13 +113,28 @@
               "type": "array",
               "minItems": 0,
               "items": {
-                "default": null
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "minProperties": 0,
+                    "required": [],
+                    "properties": [],
+                    "dependencies": {}
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 0,
+                    "raw": false
+                  }
+                ]
               },
               "uniqueItems": false
             }
           ]
         }
-      }
+      },
+      "additionalProperties": false,
+      "dependencies": {}
     },
     "response": {
       "type": "object",
@@ -115,7 +156,10 @@
               "minItems": 1,
               "maxItems": 10,
               "items": {
-                "default": null
+                "type": "unsignedinteger",
+                "minimum": 100,
+                "maximum": 999,
+                "multipleOf": 1
               },
               "uniqueItems": false
             }
@@ -126,7 +170,13 @@
           "minProperties": 0,
           "required": [],
           "properties": [],
+          "dependencies": {},
           "default": {}
+        },
+        "timeout": {
+          "type": "unsignedinteger",
+          "minimum": 0,
+          "multipleOf": 1
         },
         "ruleObjects": {
           "type": "array",
@@ -140,10 +190,15 @@
           "required": [],
           "properties": [],
           "additionalProperties": true,
+          "dependencies": {},
           "default": {}
         }
-      }
+      },
+      "additionalProperties": false,
+      "dependencies": {}
     }
-  }
+  },
+  "additionalProperties": false,
+  "dependencies": {}
 }
 ```
